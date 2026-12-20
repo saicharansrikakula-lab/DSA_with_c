@@ -1,0 +1,158 @@
+
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+int main()
+{
+    struct node *head, *temp, *newnode, *del;
+
+    head = malloc(sizeof(struct node));
+
+    if(head == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    temp = head;
+
+    int n;
+    printf("Enter number of linked list wanted : ");
+    scanf("%d",&n);
+
+    if(n <= 0)
+    {
+        printf("Invalid number of nodes");
+        free(head);
+        return 0;
+    }
+
+    int count = 0;
+
+    // LINKED LIST CREATION
+
+    while(count < n)
+    {
+        printf("Enter the data in %d th linked list : ",count+1);
+        scanf("%d",&temp->data);
+
+        if(count == n-1)
+        {
+            temp->next = NULL;
+        }
+        else
+        {
+            newnode = malloc(sizeof(struct node));
+
+            if(newnode == NULL)
+            {
+                printf("Memory allocation failed");
+                return 1;
+            }
+
+            temp->next = newnode;
+            temp = newnode;
+        }
+
+        count++;
+    }
+
+    // TRAVERSAL
+
+    count = 0;
+    temp = head;
+
+    while(temp != NULL)
+    {
+        printf("Value at %d th position : %d\n",count+1,temp->data);
+        temp = temp->next;
+        count++;
+    }
+
+    printf("Length of linked list : %d\n",count);
+
+    // INSERTION
+
+    int value,pos;
+
+    newnode = malloc(sizeof(struct node));
+
+    if(newnode == NULL)
+    {
+        printf("Memory allocation failed");
+        return 1;
+    }
+
+    printf("Enter the position to be entered : ");
+    scanf("%d",&pos);
+
+    printf("Enter the value : ");
+    scanf("%d",&value);
+
+    if(pos < 1 || pos > n+1)
+    {
+        printf("INVALID POSITION !!");
+        free(newnode);
+    }
+    else
+    {
+        newnode->data = value;
+
+        if(pos == 1)
+        {
+            newnode->next = head;
+            head = newnode;
+        }
+        else
+        {
+            temp = head;
+
+            for(int i=1; i<pos-1; i++)
+            {
+                temp = temp->next;
+            }
+
+            newnode->next = temp->next;
+            temp->next = newnode;
+        }
+
+        n++;
+
+        printf("\nINSERTION DONE !!\n");
+    }
+
+    // UPDATED LINKED LIST
+
+    printf("\nUpdated linked list : \n");
+
+    temp = head;
+    count = 0;
+
+    while(temp != NULL)
+    {
+        printf("Value at %d th position : %d\n",count+1,temp->data);
+        temp = temp->next;
+        count++;
+    }
+
+    printf("Length of linked list : %d\n",count);
+
+    // FREE MEMORY
+
+    temp = head;
+
+    while(temp != NULL)
+    {
+        del = temp;
+        temp = temp->next;
+        free(del);
+    }
+
+    return 0;
+}

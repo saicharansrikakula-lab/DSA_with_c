@@ -27,6 +27,7 @@ int main()
         newnode = (struct node * )malloc(sizeof(struct node));
         temp->next = newnode;
         temp = newnode;
+        printf("\nhi\n");
         count++;
 
         
@@ -57,13 +58,13 @@ int main()
     printf("Enter the value : ");
     scanf("%d",&value);
     int i =1;
-    for(i=0;i<(pos-1);i++)
+    for(i=1;i<(pos-1);i++)
     {
         temp = temp->next;
         
     }
     newnode->next = temp->next;
-    printf("hi");
+    //printf("hi");
     temp->next = newnode;
     newnode->data = value;
 
@@ -78,6 +79,13 @@ int main()
         count++;
 
     }
+
+    printf("Length of linked list : %d",count);
+    free(head);
+    free(temp);
+    free(newnode);
+
+
     
 
 
