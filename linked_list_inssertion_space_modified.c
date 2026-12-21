@@ -27,7 +27,7 @@ int main()
         newnode = (struct node * )malloc(sizeof(struct node));
         temp->next = newnode;
         temp = newnode;
-        printf("\nhi\n");
+       // printf("\nhi\n");
         count++;
 
         
